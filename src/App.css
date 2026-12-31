@@ -34,6 +34,47 @@
   will-change: transform, opacity;
 }
 
+.falling-hearts {
+  position: fixed;
+  z-index: 9;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.falling-hearts span {
+  position: absolute;
+  left: var(--heart-left);
+  top: -10%;
+  color: #d84c70;
+  font-size: var(--heart-size);
+  line-height: 1;
+  opacity: 0;
+  filter: drop-shadow(0 5px 8px rgba(174, 69, 99, .22));
+  animation: falling-heart var(--heart-duration) var(--heart-delay) linear infinite;
+  will-change: transform, opacity;
+}
+
+@keyframes falling-heart {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -8vh, 0) rotate(-12deg) scale(.8);
+  }
+  8% {
+    opacity: .85;
+  }
+  45% {
+    transform: translate3d(var(--heart-drift), 48vh, 0) rotate(16deg) scale(1);
+  }
+  88% {
+    opacity: .75;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--heart-drift-end), 112vh, 0) rotate(-18deg) scale(.9);
+  }
+}
+
 @keyframes love-drop {
   0% {
     opacity: 0;

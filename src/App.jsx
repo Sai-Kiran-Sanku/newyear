@@ -80,6 +80,24 @@ function App() {
           {particle.emoji}
         </span>
       ))}
+
+      <div className="falling-hearts" aria-hidden="true">
+        {Array.from({ length: 14 }, (_, index) => (
+          <span
+            key={index}
+            style={{
+              '--heart-left': `${5 + ((index * 29) % 92)}%`,
+              '--heart-delay': `${(index % 7) * -1.25}s`,
+              '--heart-duration': `${7.5 + (index % 5) * 1.1}s`,
+              '--heart-size': `${14 + (index % 4) * 5}px`,
+              '--heart-drift': `${-38 + (index % 6) * 15}px`,
+              '--heart-drift-end': `${28 - (index % 6) * 12}px`,
+            }}
+          >
+            {index % 3 === 0 ? '♥' : '❤️'}
+          </span>
+        ))}
+      </div>
       <div className="ambient-layer" aria-hidden="true">
         <span className="glow glow-one" />
         <span className="glow glow-two" />
