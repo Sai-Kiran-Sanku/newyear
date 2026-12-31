@@ -89,6 +89,19 @@ function FireworksFinale({ onBack }) {
           <strong>2027</strong>
         </h1>
         <p className="finale-line">New year, new memories, same us. <span>❤️</span></p>
+        <div className="finale-video-frame">
+          <video
+            src="/videos/moving-into-2027.mp4"
+            poster="/images/memory-two.jpg"
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="auto"
+            aria-label="Us moving together into 2027"
+          />
+          <span>Happy New Year, 2027</span>
+        </div>
         <div className="finale-note">
           <span className="note-flower" aria-hidden="true">❦</span>
           <p>
