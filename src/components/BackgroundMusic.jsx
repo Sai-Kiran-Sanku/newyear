@@ -3,53 +3,29 @@ import { useEffect, useRef, useState } from 'react'
 function BackgroundMusic() {
   const [playing, setPlaying] = useState(false)
   const audioRef = useRef(null)
-  const nodesRef = useRef([])
-
-  const stopAudio = () => {
-    nodesRef.current.forEach((node) => {
-      try { node.stop() } catch { /* Node may already be stopped. */ }
-    })
-    nodesRef.current = []
-  }
 
   useEffect(() => () => {
-    nodesRef.current.forEach((node) => {
-      try { node.stop() } catch { /* Node may already be stopped. */ }
-    })
+    if (audioRef.current) audioRef.current.pause()
   }, [])
 
-  const toggleMusic = () => {
-    if (playing) {
-      stopAudio()
-      setPlaying(false)
-      return
+  const toggleMusic = async () => {
+    if (!audioRef.current) {
+      audioRef.current = new Audio('/audio/soft-romantic-loop.wav')
+      audioRef.current.loop = true
+      audioRef.current.volume = 0.42
     }
 
-    const AudioContext = window.AudioContext || window.webkitAudioContext
-    if (!AudioContext) return
-
-    if (!audioRef.current) audioRef.current = new AudioContext()
-    const context = audioRef.current
-    if (context.state === 'suspended') context.resume()
-
-    const master = context.createGain()
-    master.gain.setValueAtTime(0.0001, context.currentTime)
-    master.gain.exponentialRampToValueAtTime(0.035, context.currentTime + 1.5)
-    master.connect(context.destination)
-
-    const chords = [130.81, 164.81, 196, 220]
-    chords.forEach((frequency, index) => {
-      const oscillator = context.createOscillator()
-      const gain = context.createGain()
-      oscillator.type = index === 0 ? 'sine' : 'triangle'
-      oscillator.frequency.value = frequency
-      gain.gain.value = 0.38 / (index + 1)
-      oscillator.connect(gain)
-      gain.connect(master)
-      oscillator.start()
-      nodesRef.current.push(oscillator)
-    })
-    setPlaying(true)
+    if (playing) {
+      audioRef.current.pause()
+      setPlaying(false)
+    } else {
+      try {
+        await audioRef.current.play()
+        setPlaying(true)
+      } catch {
+        setPlaying(false)
+      }
+    }
   }
 
   return (

@@ -13,9 +13,9 @@
   min-height: 100svh;
   overflow: hidden;
   background:
-    radial-gradient(circle at 15% 12%, rgba(255, 219, 220, .4), transparent 22rem),
-    radial-gradient(circle at 88% 70%, rgba(181, 151, 210, .28), transparent 28rem),
-    linear-gradient(145deg, #fbf2f0 0%, #f5edf7 52%, #efeaf8 100%);
+    radial-gradient(circle at 15% 12%, rgba(255, 222, 223, .48), transparent 22rem),
+    radial-gradient(circle at 88% 70%, rgba(188, 162, 215, .32), transparent 28rem),
+    linear-gradient(145deg, #fff6f3 0%, #f7edf4 52%, #eee9f7 100%);
   color: var(--ink);
   isolation: isolate;
 }
