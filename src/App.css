@@ -20,6 +20,38 @@
   isolation: isolate;
 }
 
+.love-drop {
+  position: fixed;
+  z-index: 100;
+  left: var(--love-x);
+  top: var(--love-y);
+  font-size: var(--love-size);
+  line-height: 1;
+  pointer-events: none;
+  filter: drop-shadow(0 5px 7px rgba(158, 64, 92, .28));
+  transform: translate(-50%, -50%);
+  animation: love-drop 1.9s var(--love-delay) cubic-bezier(.16,.72,.32,1) forwards;
+  will-change: transform, opacity;
+}
+
+@keyframes love-drop {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(.35) rotate(0);
+  }
+  12% {
+    opacity: 1;
+    transform: translate(-50%, -58%) scale(1.18) rotate(var(--love-spin));
+  }
+  70% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(-50% + var(--love-drift)), 58vh) scale(.72) rotate(var(--love-spin));
+  }
+}
+
 .ambient-layer,
 .night-stars,
 .finale-stars {

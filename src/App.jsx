@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import './App.css'
 import OpeningEnvelope from './components/OpeningEnvelope'
 import MemoryReveal from './components/MemoryReveal'
@@ -12,10 +12,44 @@ const scenes = ['opening', 'memory', 'letter', 'wishes', 'finale']
 function App() {
   const [sceneIndex, setSceneIndex] = useState(0)
   const [direction, setDirection] = useState('forward')
+  const [loveParticles, setLoveParticles] = useState([])
+  const particleId = useRef(0)
+  const particleTimers = useRef([])
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'smooth' })
   }, [sceneIndex])
+
+  useEffect(() => () => {
+    particleTimers.current.forEach((timer) => window.clearTimeout(timer))
+  }, [])
+
+  const releaseLove = (event) => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+
+    const burst = Array.from({ length: 7 }, (_, index) => {
+      particleId.current += 1
+      return {
+        id: particleId.current,
+        x: event.clientX,
+        y: event.clientY,
+        emoji: ['❤️', '💕', '💗', '♥', '💖'][index % 5],
+        delay: `${index * 0.055}s`,
+        drift: `${-65 + Math.random() * 130}px`,
+        spin: `${-35 + Math.random() * 70}deg`,
+        size: `${18 + Math.random() * 11}px`,
+      }
+    })
+
+    setLoveParticles((current) => [...current.slice(-28), ...burst])
+
+    burst.forEach((particle) => {
+      const timer = window.setTimeout(() => {
+        setLoveParticles((current) => current.filter((item) => item.id !== particle.id))
+      }, 2200)
+      particleTimers.current.push(timer)
+    })
+  }
 
   const goForward = () => {
     setDirection('forward')
@@ -28,7 +62,24 @@ function App() {
   }
 
   return (
-    <main className="app-shell">
+    <main className="app-shell" onPointerDown={releaseLove}>
+      {loveParticles.map((particle) => (
+        <span
+          className="love-drop"
+          key={particle.id}
+          aria-hidden="true"
+          style={{
+            '--love-x': `${particle.x}px`,
+            '--love-y': `${particle.y}px`,
+            '--love-drift': particle.drift,
+            '--love-spin': particle.spin,
+            '--love-delay': particle.delay,
+            '--love-size': particle.size,
+          }}
+        >
+          {particle.emoji}
+        </span>
+      ))}
       <div className="ambient-layer" aria-hidden="true">
         <span className="glow glow-one" />
         <span className="glow glow-two" />
