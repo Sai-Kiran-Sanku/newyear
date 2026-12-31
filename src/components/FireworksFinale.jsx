@@ -95,6 +95,7 @@ function FireworksFinale({ onBack }) {
             Motu, no matter where the year takes us,
             I choose every tomorrow with you.
           </p>
+          <p className="i-love-you">I love you, Motu. ♥</p>
         </div>
       </div>
       <button className="text-button finale-back" type="button" onClick={onBack}>

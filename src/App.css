@@ -870,6 +870,13 @@
   margin: .25rem 0;
 }
 
+.finale-note .i-love-you {
+  margin-top: .7rem;
+  color: #f1c8d7;
+  font-family: 'Itim', cursive;
+  font-size: 1.12em;
+}
+
 .note-flower {
   display: block;
   color: #deb2c5;
